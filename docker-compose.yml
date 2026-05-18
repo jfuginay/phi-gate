@@ -1,0 +1,40 @@
+services:
+  phi-gate:
+    build: .
+    ports:
+      - "8765:8765"
+    environment:
+      - PORT=8765
+      - LOCAL_URL=http://ollama:11434
+      - LOCAL_MODEL=${LOCAL_MODEL:-llama3.2}
+      - CLOUD_URL=${CLOUD_URL:-}
+      - CLOUD_MODEL=${CLOUD_MODEL:-gpt-4o-mini}
+      - CLOUD_API_KEY=${CLOUD_API_KEY:-}
+      - CLOUD_BAA_ON_FILE=${CLOUD_BAA_ON_FILE:-false}
+      - REQUIRE_BAA=${REQUIRE_BAA:-true}
+      - AUDIT_DIR=/audit
+      - ADMIN_TOKEN=${ADMIN_TOKEN:-}
+    volumes:
+      - phi-gate-audit:/audit
+    restart: unless-stopped
+    depends_on:
+      ollama:
+        condition: service_healthy
+
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama-data:/root/.ollama
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:11434/api/tags"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    restart: unless-stopped
+
+volumes:
+  phi-gate-audit:
+  ollama-data:

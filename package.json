@@ -1,0 +1,38 @@
+{
+  "name": "phi-gate",
+  "version": "0.1.0",
+  "description": "PHI-safe local LLM gateway — keeps health data in your perimeter",
+  "type": "module",
+  "keywords": [
+    "hipaa",
+    "phi",
+    "llm",
+    "gateway",
+    "healthcare",
+    "ollama",
+    "openai-compatible",
+    "privacy",
+    "local-ai"
+  ],
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/engindearing/phi-gate"
+  },
+  "scripts": {
+    "start": "bun run src/index.ts",
+    "dev": "bun --watch run src/index.ts",
+    "build": "bun build src/index.ts --compile --outfile dist/phi-gate",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.4.0"
+  },
+  "engines": {
+    "bun": ">=1.0.0",
+    "node": ">=22.0.0"
+  }
+}
